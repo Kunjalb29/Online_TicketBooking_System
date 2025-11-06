@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ticketapp.fullname" . }}-frontend
+  labels:
+    app: {{ include "ticketapp.name" . }}-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "ticketapp.name" . }}-frontend
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.frontend.port }}
+      targetPort: 80

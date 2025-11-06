@@ -1,0 +1,34 @@
+replicaCountFrontend: 2
+replicaCountBackend: 2
+
+image:
+  frontend:
+    repository: yourdockerid/ticketapp-frontend
+    tag: v1
+  backend:
+    repository: yourdockerid/ticketapp-backend
+    tag: v1
+
+backend:
+  port: 5000
+  env:
+    - name: NODE_ENV
+      value: production
+    - name: MONGO_URI
+      valueFrom:
+        secretKeyRef:
+          name: ticketapp-secrets
+          key: mongo-uri
+
+service:
+  frontend:
+    port: 80
+  backend:
+    port: 5000
+
+ingress:
+  enabled: true
+  host: ticketapp.example.com
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/rewrite-target: /
